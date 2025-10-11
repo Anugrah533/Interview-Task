@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "798685906377",
+    "project_id": "newtask-bb5f5",
+    "storage_bucket": "newtask-bb5f5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:798685906377:android:ae9be8efd549b4306b5418",
+        "android_client_info": {
+          "package_name": "com.example.totalx_task"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkGjsUo5VT0X_9gSb0lpR7KUEpcEyyV4M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
