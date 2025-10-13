@@ -37,7 +37,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
     final userProvider = Provider.of<UserProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text('Add User')),
+      appBar: AppBar(title: Text('Add a New User')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
