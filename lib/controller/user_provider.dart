@@ -16,10 +16,6 @@ class UserProvider extends ChangeNotifier {
     isLoading = value;
     notifyListeners();
   }
-  void setLdoading(bool value) {
-    isLoading = value;
-    notifyListeners();
-  }
 
 
   Future<void> addUser(UserModel user) async {
