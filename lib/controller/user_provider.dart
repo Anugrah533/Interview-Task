@@ -4,6 +4,7 @@ import 'package:totalx_task/model/user_model.dart';
 
 
 class UserProvider extends ChangeNotifier {
+
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   List<UserModel> users = [];
@@ -15,6 +16,11 @@ class UserProvider extends ChangeNotifier {
     isLoading = value;
     notifyListeners();
   }
+  void setLdoading(bool value) {
+    isLoading = value;
+    notifyListeners();
+  }
+
 
   Future<void> addUser(UserModel user) async {
     setLoading(true);
@@ -58,4 +64,17 @@ class UserProvider extends ChangeNotifier {
 
   List<UserModel> getOlderUsers() => users.where((u) => u.age >= 60).toList();
   List<UserModel> getYoungerUsers() => users.where((u) => u.age < 60).toList();
+
+
+  void sortUsersByAge({required bool descending}) {
+    users.sort((a, b) => descending ? b.age.compareTo(a.age) : a.age.compareTo(b.age));
+    notifyListeners();
+  }
+
+  void resetUsersToOriginalOrder() {
+    fetchUsers();
+  }
+
 }
+
+

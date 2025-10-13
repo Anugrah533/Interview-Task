@@ -4,20 +4,100 @@ import 'package:totalx_task/controller/auth_provider.dart';
 import 'package:totalx_task/controller/user_provider.dart';
 import 'package:totalx_task/view/widget/user_list_item.dart';
 
-
 class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
   final _searchController = TextEditingController();
+  String _selectedSortOption = 'All'; // Default sort option
 
   @override
   void initState() {
     super.initState();
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     userProvider.fetchUsers();
+  }
+
+
+  Widget _buildSortOption(String option) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _selectedSortOption = option;
+        });
+        Navigator.of(context).pop();
+        // Here you can add sorting logic based on the selected option
+        _applySorting(option);
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+        child: Row(
+          children: [
+            Icon(
+              _selectedSortOption == option
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
+              color: _selectedSortOption == option ? Colors.blue : Colors.grey,
+              size: 20,
+            ),
+            SizedBox(width: 12),
+            Text(option, style: TextStyle(color: Colors.black, fontSize: 16)),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+  void _showSortDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: Text(
+            'Sort',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildSortOption('All'),
+              SizedBox(height: 8),
+              _buildSortOption('Age: Elder'),
+              SizedBox(height: 8),
+              _buildSortOption('Age: Younger'),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+
+  void _applySorting(String sortOption) {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+
+    switch (sortOption) {
+      case 'All':
+      // Reset to original order
+        userProvider.resetUsersToOriginalOrder();
+        break;
+      case 'Age: Elder':
+      // Sort by age descending (oldest first)
+        userProvider.sortUsersByAge(descending: true);
+        break;
+      case 'Age: Younger':
+      // Sort by age ascending (youngest first)
+        userProvider.sortUsersByAge(descending: false);
+        break;
+    }
   }
 
   @override
@@ -99,8 +179,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: IconButton(
-                    icon: const Icon(Icons.sort, color: Colors.white, size: 22),
-                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.sort,
+                      color: Colors.white,
+                      size: 22,
+                    ),
+                    onPressed: _showSortDialog,
                   ),
                 ),
               ],
