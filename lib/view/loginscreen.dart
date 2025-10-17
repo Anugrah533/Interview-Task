@@ -3,8 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:totalx_task/controller/auth_provider.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   final _phoneController = TextEditingController();
+  bool _isInvalid = false;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,12 +26,13 @@ class LoginScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(0), // removes AppBar height
+        preferredSize: const Size.fromHeight(0),
         child: AppBar(
           backgroundColor: Colors.black,
           elevation: 0,
         ),
       ),
+      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -27,8 +42,8 @@ class LoginScreen extends StatelessWidget {
               height: 120,
               child: Image.asset("assets/images/login_ui_1.png"),
             ),
-            SizedBox(height: 50),
-            Row(
+            const SizedBox(height: 50),
+            const Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
@@ -41,75 +56,116 @@ class LoginScreen extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(
                 hintText: "Enter Phone Number",
+                hintStyle: const TextStyle(fontFamily: "B"),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide(
+                    color: _isInvalid ? Colors.red : Colors.black54,
+                    width: 1.5,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide(
+                    color: _isInvalid ? Colors.red : Colors.black,
+                    width: 2,
+                  ),
                 ),
               ),
+              onChanged: (value) {
+                if (_isInvalid && value.length == 10) {
+                  setState(() {
+                    _isInvalid = false;
+                  });
+                }
+              },
             ),
-            SizedBox(height: 20),
+            if (_isInvalid)
+              const Padding(
+                padding: EdgeInsets.only(top: 8.0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Please enter a valid 10-digit number",
+                    style: TextStyle(color: Colors.red, fontSize: 13),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 20),
             RichText(
               textAlign: TextAlign.start,
               text: TextSpan(
                 text: "By Continuing, I agree to TotalX’s ",
-                style: TextStyle(color: Colors.black, fontSize: 14),
+                style: const TextStyle(color: Colors.black, fontSize: 14),
                 children: [
                   TextSpan(
                     text: "Terms and Conditions",
-                    style: TextStyle(
-                      color: Colors.blue,
-                    ),
+                    style: const TextStyle(color: Colors.blue),
                     recognizer: TapGestureRecognizer()..onTap = () {},
                   ),
-                  TextSpan(
+                  const TextSpan(
                     text: " & ",
                     style: TextStyle(color: Colors.black),
                   ),
                   TextSpan(
                     text: "Privacy Policy",
-                    style: TextStyle(
-                      color: Colors.blue,
-                    ),
+                    style: const TextStyle(color: Colors.blue),
                     recognizer: TapGestureRecognizer()..onTap = () {},
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             SizedBox(
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.black),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _isInvalid ? Colors.red : Colors.black,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
                 onPressed: authProvider.isLoading
                     ? null
-                    : () {
-                  final phone = '+91${_phoneController.text.trim()}';
+                    : () async {
+                  final phone = _phoneController.text.trim();
+                  if (phone.length == 10) {
+                    setState(() {
+                      _isInvalid = false;
+                    });
 
-                  if (_phoneController.text.trim().length == 10) {
-                    authProvider.sendCode(
-                      phone: phone,
+                    await authProvider.sendCode(
+                      phone: '+91$phone',
                       context: context,
                     );
-
-                    // ✅ Navigate to OTP screen
-                    Navigator.pushNamed(context, '/otp', arguments: phone);
                   } else {
+                    setState(() {
+                      _isInvalid = true;
+                    });
+
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Please enter a valid 10-digit phone number'),
+                      const SnackBar(
+                        content: Text(
+                            'Please enter a valid 10-digit phone number'),
+                        backgroundColor: Colors.red,
                       ),
                     );
                   }
                 },
                 child: authProvider.isLoading
-                    ? CircularProgressIndicator()
-                    : Text(
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text(
                   'Get OTP',
                   style: TextStyle(color: Colors.white, fontFamily: "A"),
                 ),

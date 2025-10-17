@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:totalx_task/model/user_model.dart';
 
-class Search_User_Provider extends ChangeNotifier {
+class Search_Provider extends ChangeNotifier {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   List<UserModel> searchResults = [];

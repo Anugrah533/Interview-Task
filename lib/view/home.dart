@@ -4,7 +4,7 @@ import 'package:totalx_task/controller/auth_provider.dart';
 import 'package:totalx_task/controller/user_provider.dart';
 import 'package:totalx_task/view/widget/user_list_item.dart';
 
-import '../controller/search_user_provider.dart';
+import '../controller/search_provider.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -132,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
-    final searchProvider = Provider.of<Search_User_Provider>(context);
+    final searchProvider = Provider.of<Search_Provider>(context);
 
     return Scaffold(
       backgroundColor: Colors.grey[200],

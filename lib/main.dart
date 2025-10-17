@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'package:totalx_task/controller/auth_provider.dart';
-import 'package:totalx_task/controller/search_user_provider.dart';
+import 'package:totalx_task/controller/search_provider.dart';
 import 'package:totalx_task/controller/user_provider.dart';
-import 'package:totalx_task/view/add_userscreen.dart';
-import 'package:totalx_task/view/home_screen.dart';
+import 'package:totalx_task/view/userscreen.dart';
+import 'package:totalx_task/view/home.dart';
 import 'package:totalx_task/view/loginscreen.dart';
-import 'package:totalx_task/view/otp_screen.dart';
-import 'controller/lazy_loading-provider.dart';
+import 'package:totalx_task/view/otp.dart';
+import 'controller/lazy_provider.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -26,8 +26,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
-        ChangeNotifierProvider(create: (_) => LazyLoadingProvider()),
-        ChangeNotifierProvider(create: (_) => Search_User_Provider() ),
+        ChangeNotifierProvider(create: (_) => Lazy_Provider()),
+        ChangeNotifierProvider(create: (_) => Search_Provider() ),
       ],
       child: MaterialApp(
         title: 'User App',
@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
           '/': (_) => LoginScreen(),
           '/otp': (_) => OtpScreen(),
           '/home': (_) => HomeScreen(),
-          '/add_user': (_) => AddUserScreen(),
+          '/add_user': (_) => UserScreen(),
         },
       ),
     );
